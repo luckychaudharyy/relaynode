@@ -16,6 +16,6 @@ module.exports = async (req, res) => {
   } catch (e) {
     res.statusCode = 502;
     res.setHeader("content-type", "application/json");
-    res.end(JSON.stringify({ error: "relay could not reach the server" }));
+    res.end(JSON.stringify({ error: "relay: " + String((e && e.message) || e) }));
   }
 };
